@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | Campus Hub</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="theme-student">
+  <header class="topbar">
+    <div class="topbar-brand"><span class="brand-mark" aria-hidden="true">C</span><span>Campus Hub</span></div>
+    <div class="topbar-actions">
+      <span class="role-pill">Student</span>
+      <button class="button secondary small" id="logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="dashboard-heading">
+      <p class="eyebrow">Student workspace</p>
+      <h1>Your campus at a glance</h1>
+      <p class="subheading" id="welcome"></p>
+    </section>
+    <p class="portal-alert" id="portal-alert" role="status" aria-live="polite"></p>
+
+    <section class="dashboard-grid">
+      <article class="panel span-7">
+        <div class="panel-header">
+          <div>
+            <h2>Campus announcements</h2>
+            <p class="muted">The latest updates from your campus.</p>
+          </div>
+        </div>
+        <div class="announcement-list" id="announcement-list"></div>
+      </article>
+
+      <article class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2>Weekly class schedule</h2>
+            <p class="muted">Classes managed by your school admin.</p>
+          </div>
+        </div>
+        <div class="schedule-list" id="student-schedule"></div>
+      </article>
+
+      <article class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2>Submit an absence request</h2>
+            <p class="muted">Your staff member will review your request.</p>
+          </div>
+        </div>
+        <form id="absence-form">
+          <div class="field">
+            <label for="absence-date">Date of absence</label>
+            <input id="absence-date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="absence-reason">Reason</label>
+            <textarea id="absence-reason" maxlength="400" placeholder="Briefly explain your absence" required></textarea>
+          </div>
+          <button class="button" type="submit">Submit request</button>
+          <p class="form-message" id="absence-message" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="panel span-7">
+        <div class="panel-header">
+          <div>
+            <h2>My absence requests</h2>
+            <p class="muted">Follow each request as it moves through review.</p>
+          </div>
+        </div>
+        <div class="request-list" id="request-list"></div>
+      </article>
+
+      <article class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2>My attendance</h2>
+            <p class="muted">Attendance recorded by your staff member.</p>
+          </div>
+        </div>
+        <div class="request-list" id="student-attendance"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/portal.js"></script>
+  <script>
+    if (requireRole("student")) {
+      document.getElementById("logout").addEventListener("click", logout);
+      initPortalDashboard("student");
+    }
+  </script>
+</body>
+</html>

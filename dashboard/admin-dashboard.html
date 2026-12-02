@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Campus Hub</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="theme-admin">
+  <header class="topbar">
+    <div class="topbar-brand"><span class="brand-mark" aria-hidden="true">C</span><span>Campus Hub</span></div>
+    <div class="topbar-actions">
+      <span class="role-pill">Administrator</span>
+      <button class="button secondary small" id="logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="dashboard-heading">
+      <p class="eyebrow">Admin workspace</p>
+      <h1>Campus overview</h1>
+      <p class="subheading" id="welcome"></p>
+    </section>
+    <p class="portal-alert" id="portal-alert" role="status" aria-live="polite"></p>
+
+    <section class="stat-row" aria-label="Campus summary">
+      <article class="stat-card">
+        <p class="stat-label">Registered accounts</p>
+        <p class="stat-value" id="account-count">0</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Classes</p>
+        <p class="stat-value" id="class-count">0</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Absence requests to review</p>
+        <p class="stat-value" id="pending-count">0</p>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel span-5">
+        <div class="panel-header">
+          <div>
+            <h2>Publish an announcement</h2>
+            <p class="muted">Share a notice with staff and students.</p>
+          </div>
+        </div>
+        <form id="announcement-form">
+          <div class="field">
+            <label for="announcement-title">Announcement title</label>
+            <input id="announcement-title" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="announcement-body">Message</label>
+            <textarea id="announcement-body" maxlength="500" required></textarea>
+          </div>
+          <button class="button" type="submit">Publish announcement</button>
+          <p class="form-message" id="announcement-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="panel-header section-spacer">
+          <div>
+            <h2>Announcements</h2>
+            <p class="muted"><span id="announcement-count">0</span> published</p>
+          </div>
+        </div>
+        <div class="announcement-list" id="announcement-list"></div>
+      </article>
+
+      <article class="panel span-7">
+        <div class="panel-header">
+          <div>
+            <h2>Manage user accounts</h2>
+            <p class="muted">Create accounts and assign dashboard roles.</p>
+          </div>
+        </div>
+        <form id="account-form">
+          <div class="field">
+            <label for="new-username">Username</label>
+            <input id="new-username" minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]+" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="new-password">Temporary password</label>
+            <input id="new-password" type="password" minlength="6" autocomplete="new-password" required>
+          </div>
+          <div class="field">
+            <label for="new-role">Role</label>
+            <select id="new-role" required>
+              <option value="student">Student</option>
+              <option value="staff">Staff</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <button class="button" type="submit">Create account</button>
+          <p class="form-message" id="account-message" role="status" aria-live="polite"></p>
+        </form>
+        <h3 class="section-spacer">Account directory</h3>
+        <div class="roster-list" id="account-roster"></div>
+      </article>
+
+      <article class="panel span-12">
+        <div class="panel-header">
+          <div>
+            <h2>Manage classes</h2>
+            <p class="muted">Class changes appear in the student dashboard schedule.</p>
+          </div>
+        </div>
+        <form class="dashboard-grid" id="class-form">
+          <div class="field span-6">
+            <label for="class-name">Class name</label>
+            <input id="class-name" maxlength="80" required>
+          </div>
+          <div class="field span-6">
+            <label for="class-instructor">Instructor</label>
+            <input id="class-instructor" maxlength="60" required>
+          </div>
+          <div class="field span-6">
+            <label for="class-days">Days</label>
+            <input id="class-days" placeholder="e.g. Mon / Wed" maxlength="40" required>
+          </div>
+          <div class="field span-6">
+            <label for="class-time">Start time</label>
+            <input id="class-time" placeholder="e.g. 9:00 AM" maxlength="30" required>
+          </div>
+          <div class="span-12">
+            <button class="button" type="submit">Add class</button>
+            <p class="form-message" id="class-message" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="schedule-list" id="class-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/portal.js"></script>
+  <script>
+    if (requireRole("admin")) {
+      document.getElementById("logout").addEventListener("click", logout);
+      initPortalDashboard("admin");
+    }
+  </script>
+</body>
+</html>

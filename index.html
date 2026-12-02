@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>Sign in | Campus Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+  <main class="login-layout">
+    <aside class="login-story" aria-label="Campus Hub">
+      <div class="story-brand">
+        <span class="brand-mark" aria-hidden="true">C<span>H</span></span>
+        <span>Campus Hub <small>STUDENT LIFE, IN ONE PLACE</small></span>
+      </div>
+      <div class="story-copy">
+        <p class="eyebrow">Your campus, connected</p>
+        <h1>Make room<br>for what’s next.</h1>
+        <p>One place for class updates, attendance, and the small steps that keep campus life moving.</p>
+      </div>
+      <div class="story-route" aria-hidden="true">
+        <span>01 <b>NOTICEBOARD</b></span>
+        <span>02 <b>CLASSROOM</b></span>
+        <span>03 <b>YOUR NEXT STEP</b></span>
+      </div>
+      <div class="story-orbit" aria-hidden="true">CH</div>
+      <p class="story-footer">A little more connected, every day. <span>✳</span></p>
+    </aside>
+
+    <section class="login-card">
+      <div class="login-kicker"><span></span> CAMPUS PORTAL / SIGN IN</div>
+      <h2>Welcome back.</h2>
+      <p class="subheading">Pick up where campus life left off.</p>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="button full" type="submit">Enter Campus Hub <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="login-message" id="message" role="status" aria-live="polite"></p>
+
+      <section class="demo-accounts" aria-label="Demo accounts">
+        <div class="demo-heading"><strong>Take a quick look</strong><span>DEMO ACCESS</span></div>
+        <div class="demo-actions">
+          <button class="demo-button" type="button" data-demo-login="admin">Admin <span>↗</span></button>
+          <button class="demo-button" type="button" data-demo-login="staff">Staff <span>↗</span></button>
+          <button class="demo-button" type="button" data-demo-login="student">Student <span>↗</span></button>
+        </div>
+        <p>admin / admin123 · staff / staff123 · student / student123</p>
+      </section>
+      <p class="login-footnote">CAMPUS HUB <span>•</span> CONNECTED BY DESIGN</p>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+    const savedSession = getSession();
+    if (savedSession) {
+      window.location.replace(getDashboardPath(savedSession.role));
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+      try {
+        const session = login(username, password);
+        if (session) {
+          window.location.replace(getDashboardPath(session.role));
+        } else {
+          message.textContent = "We couldn't find an account with those details.";
+        }
+      } catch (error) {
+        console.error(error);
+        message.textContent = "Unable to sign in. Please check the saved account data and try again.";
+      }
+    });
+
+    const demoPasswords = {
+      admin: "admin123",
+      staff: "staff123",
+      student: "student123"
+    };
+    document.querySelectorAll("[data-demo-login]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const username = button.dataset.demoLogin;
+        document.getElementById("username").value = username;
+        document.getElementById("password").value = demoPasswords[username];
+        document.getElementById("login-form").requestSubmit();
+      });
+    });
+  </script>
+</body>
+</html>
